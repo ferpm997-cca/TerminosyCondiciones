@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tómbola COCO App 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5F5F5; /* Gris claro de fondo */
+        }
+        .poster-container {
+            max-width: 450px;
+            margin: auto;
+            background: linear-gradient(to bottom, #F5F5F5, #FFFFFF);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        .coco-orange-text {
+            color: #FF9900;
+        }
+        .coco-orange-bg {
+            background-color: #FF9900;
+        }
+        .dark-text {
+            color: #2B2B2B;
+        }
+        /* Animación para los íconos flotantes */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        /* Nueva animación para el premio */
+        @keyframes prize-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .prize-animated {
+            animation: prize-pulse 2.5s ease-in-out infinite;
+        }
+        /* Nueva animación para los tickets que caen */
+        @keyframes ticket-fall {
+            0% { transform: translateY(-20%) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(300%) rotate(720deg); opacity: 0; }
+        }
+        .animated-ticket {
+            position: absolute;
+            animation: ticket-fall 4s linear infinite;
+            z-index: 25;
+        }
+        .step-card:hover {
+            transform: scale(1.03);
+            transition: transform 0.2s ease-in-out;
+        }
+        .floating-icon {
+            animation: float 6s ease-in-out infinite;
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.15;
+            z-index: 1;
+        }
+        .icon-1 { top: 15%; left: 10%; animation-delay: 0s; }
+        .icon-2 { top: 30%; right: 8%; animation-delay: 2s; }
+        .icon-3 { bottom: 25%; left: 5%; animation-delay: 4s; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="poster-container rounded-3xl p-6 md:p-8 space-y-6">
+        
+        <!-- Íconos flotantes de fondo -->
+        <div class="floating-icon icon-1">☕</div>
+        <div class="floating-icon icon-2">🥪</div>
+        <div class="floating-icon icon-3">🥤</div>
+
+        <!-- Contenido principal sobre los íconos -->
+        <div class="relative z-10 space-y-6">
+
+            <!-- Título Principal -->
+            <header class="text-center">
+                <h1 class="coco-orange-text font-black text-4xl md:text-5xl leading-none tracking-tighter">COCO APP TE REGALA</h1>
+                <p class="coco-orange-text font-black text-6xl md:text-7xl leading-none tracking-tighter prize-animated">$5,000</p>
+                <p class="dark-text font-bold text-lg -mt-2">PESOS</p>
+            </header>
+
+            <!-- Elemento Visual Central (Simulado) -->
+            <div class="relative flex justify-center items-center h-48">
+                <!-- Nuevos Tickets Animados -->
+                <div class="animated-ticket bg-white shadow-md rounded w-8 h-12 flex items-center justify-center" style="left: 40%; animation-delay: 0s;"><p class="coco-orange-text text-xs font-bold transform -rotate-12">COCO</p></div>
+                <div class="animated-ticket bg-white shadow-md rounded w-8 h-12 flex items-center justify-center" style="left: 55%; animation-delay: 1.3s;"><p class="coco-orange-text text-xs font-bold transform rotate-6">APP</p></div>
+                <div class="animated-ticket bg-white shadow-md rounded w-8 h-12 flex items-center justify-center" style="left: 48%; animation-delay: 2.5s;"><p class="coco-orange-text text-xs font-bold transform rotate-12">COCO</p></div>
+
+                <!-- Smartphone -->
+                <div class="bg-gray-800 w-32 h-48 rounded-2xl p-2 shadow-lg z-20">
+                    <div class="bg-white h-full w-full rounded-lg flex flex-col justify-center items-center">
+                        <div class="coco-orange-text font-bold text-xl">COCO</div>
+                        <div class="coco-orange-bg text-white font-bold text-xs px-2 py-0.5 rounded-full">APP</div>
+                    </div>
+                </div>
+                <!-- Tómbola -->
+                <div class="absolute bg-blue-200 bg-opacity-30 w-40 h-32 rounded-full -right-4 border-4 border-white shadow-md flex items-center justify-center z-10">
+                    <span class="text-4xl opacity-50">🎟️</span>
+                </div>
+            </div>
+
+            <!-- Subtítulo y Texto explicativo -->
+            <section class="text-center dark-text">
+                <h2 class="font-bold text-lg leading-tight">"Haz tu pedido, guarda tu ticket y participa en la <span class="coco-orange-text">Tómbola COCO App 2025</span>."</h2>
+                <p class="text-sm mt-2 px-4">Cada pedido en COCO App te da un boleto físico. ¡Recíbelo y deposítalo en la tómbola del campus!</p>
+            </section>
+
+            <!-- Pasos -->
+            <section class="space-y-2">
+                <div class="flex items-center bg-white p-2 rounded-lg shadow-sm step-card cursor-pointer">
+                    <span class="text-2xl mr-3">1️⃣</span>
+                    <p class="dark-text text-sm font-semibold">Haz tu pedido en <span class="font-bold">COCO App</span>.</p>
+                </div>
+                <div class="flex items-center bg-white p-2 rounded-lg shadow-sm step-card cursor-pointer">
+                    <span class="text-2xl mr-3">2️⃣</span>
+                    <p class="dark-text text-sm font-semibold">Pide tu ticket al recogerlo (debe decir "COCO APP" arriba).</p>
+                </div>
+                <div class="flex items-center bg-white p-2 rounded-lg shadow-sm step-card cursor-pointer">
+                    <span class="text-2xl mr-3">3️⃣</span>
+                    <p class="dark-text text-sm font-semibold">Deposítalo en la tómbola.</p>
+                </div>
+                <div class="flex items-center bg-white p-2 rounded-lg shadow-sm step-card cursor-pointer">
+                    <span class="text-2xl mr-3">4️⃣</span>
+                    <p class="dark-text text-sm font-semibold">¡Participa por increíbles premios!</p>
+                </div>
+            </section>
+
+            <!-- Premios -->
+            <section class="text-center dark-text bg-white/60 p-4 rounded-xl">
+                <h3 class="font-bold text-xl mb-2">PREMIOS</h3>
+                <div class="space-y-1 font-semibold">
+                    <p>🥇 <span class="font-bold text-lg">$5,000 MXN</span> en saldo COCO App</p>
+                    <p>🥈 <span class="font-bold text-lg">$2,500 MXN</span> en saldo COCO App</p>
+                    <p>🥉 <span class="font-bold text-lg">$1,500 MXN</span> en saldo COCO App</p>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <a href="#" class="block text-center coco-orange-bg text-white font-bold text-xl p-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                ¡Entre más pidas, más boletos tienes!
+            </a>
+
+            <!-- Footer -->
+            <footer class="text-center">
+                <div class="flex justify-center items-center space-x-4 my-4">
+                    <div class="coco-orange-text font-black text-2xl">COCO App</div>
+                </div>
+                <p class="text-xs dark-text opacity-70">
+                    Promoción válida del 10 de octubre al 10 de noviembre.
+                </p>
+                <a href="https://g.co/gemini/share/47507a48a383" target="_blank" class="text-xs dark-text opacity-70 font-bold underline hover:text-orange-500 transition-colors">
+                    Consulta los términos y condiciones completos aquí
+                </a>
+            </footer>
+
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+
